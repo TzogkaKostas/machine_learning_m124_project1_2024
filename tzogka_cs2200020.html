@@ -7540,9 +7540,9 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Έχουμε ότι 
 $
-y = x^TAx = 	
+y = (x-a)^TA(x-a) = 	
 \begin{bmatrix}
-	x_1 &amp; x_2 &amp; \dots &amp; x_d 
+	x_1-a_1 &amp; x_2-a_2 &amp; \dots &amp; x_d-a_d 
 \end{bmatrix}
 \cdot
 \begin{bmatrix}
@@ -7553,24 +7553,24 @@ y = x^TAx =
 \end{bmatrix}
 \cdot
 \begin{bmatrix}
-	x_1 \\ 
-	x_2 \\
+	x_1 - a_1 \\ 
+	x_2 - a_2 \\
 	\vdots \\
-	x_d 
+	x_d - a_d
 \end{bmatrix}
 = \\
 = \begin{bmatrix}
-x_1 A_{11} + x_2 A_{21} + \dots + x_d A_{d1} &amp; x_1 A_{12} + x_2 A_{22} + \dots + x_d A_{d2} &amp; \dots &amp; x_1 A_{1d} + x_2 A_{2d} + \dots + x_d A_{dd}
+(x_1-a_1) A_{11} + (x_2-a_2) A_{21} + \dots + (x_d-a_d) A_{d1} &amp; (x_1-a_1) A_{12} + (x_2-a_2) A_{22} + \dots + (x_d-a_d) A_{d2} &amp; \dots &amp; (x_1-a_1) A_{1d} + (x_2-a_2) A_{2d} + \dots + (x_d-a_d) A_{dd}
 \end{bmatrix}
 \cdot
 \begin{bmatrix}
-	x_1 \\ 
-	x_2 \\
+	x_1-a_1 \\ 
+	x_2-a_2 \\
 	\vdots \\
-	x_d 
+	x_d-a_d 
 \end{bmatrix} 
 = \\
-= (x_1^2 A_{11} + x_1 x_2 A_{21} + \dots + x_1 x_d A_{d1}) +  (x_2 x_1 A_{12} + x_2^2 A_{22} + \dots + x_2 x_d A_{d2}) + (x_d x_1 A_{1d} + x_d x_2 A_{2d} + \dots + x_d^2 A_{dd} )
+= \Big((x_1-a_1)^2 A_{11} + (x_1-a_1) (x_2-a_2) A_{21} + \dots + (x_1-a_1) (x_d-a_d) A_{d1}\Big) + \Big((x_2-a_2) (x_1-a_1) A_{12} + (x_2-a_2)^2 A_{22} + \dots + (x_2-a_2) (x_d-a_d) A_{d2}\Big) + \dots + \Big((x_d-a_d) (x_1-a_1) A_{1d} + (x_d-a_d) (x_2-a_2) A_{2d} + \dots + (x_d-a_d)^2 A_{dd} \Big)
 $</p>
 
 Άρα, 
@@ -7584,56 +7584,49 @@ $</p>
 	\frac{\partial f(\mathbf{x})}{\partial x_d} \\
 \end{bmatrix}
 = \begin{bmatrix}
-(2x_1 A_{11} + x_2 A_{21} + \dots + x_d A_{d1}) + (x_2 A_{12}) + \dots + (x_d A_{1d}) \\
-(x_1 A_{21}) + (x_1 A_{12} + 2x_2 A_{22} + \dots + x_d A_{d2}) + \dots + (x_d A_{2d}) \\
+\Big(2(x_1-a_1) A_{11} + (x_2-a_2) A_{21} + \dots + (x_d-a_d) A_{d1}\Big) + (x_2-a_2 A_{12}) + \dots + \Big((x_d-a_d) A_{1d}\Big) \\
+\Big((x_1-a_1) A_{21}\Big) + \Big((x_1-a_1) A_{12} + 2(x_2-a_2) A_{22} + \dots + (x_d-a_d) A_{d2}\Big) + \dots + \Big((x_d-a_d) A_{2d}\Big) \\
 \vdots \\ 
-(x_1 A_{d1}) + (x_2 A_{d2}) + \dots+ (x_1 A_{1d} + x_2 A_{2d} + \dots + 2x_d A_{dd})
+\Big((x_1-a_1) A_{d1}) + ((x_2-a_2) A_{d2}\Big) + \dots + \Big((x_1-a_1) A_{1d} + (x_2-a_d) A_{2d} + \dots + 2(x_d-a_d) A_{dd}\Big)
+\end{bmatrix} = \\
+= \begin{bmatrix}
+\Big((x_1-a_1) A_{11} + \sum_{i=1}^d (x_i-a_i) A_{i1}\Big) + \Big((x_2-a_2) A_{12}) + \dots + ((x_d-a_d) A_{1d}\Big) \\ 
+\Big((x_1-a_1) A_{21}\Big) + \Big((x_2-a_2) A_{22} + \sum_{i=1}^d (x_i-a_i) A_{i2}\Big) + \dots + \Big((x_d-a_d) A_{2d}\Big) \\
+\vdots \\ 
+\Big(x_1 A_{d1}) + ((x_2-a_2) A_{d2}\Big) + \dots + \Big((x_d-a_d) A_{dd} + \sum_{i=1}^d (x_i-a_i) A_{id}\Big)
 \end{bmatrix}
 = \begin{bmatrix}
-(x_1 A_{11} + \sum_{i=1}^d x_i A_{i1}) + (x_2 A_{12}) + \dots + (x_d A_{1d}) \\ 
-(x_1 A_{21}) + (x_2 A_{22} + \sum_{i=1}^d x_i A_{i2}) + \dots + (x_d A_{2d}) \\
+\sum_{i=1}^d (x_i-a_i) A_{i1} + (x_1-a_1) A_{11} + (x_2-a_2) A_{12} + \dots + (x_d-a_d) A_{1d} \\ 
+\sum_{i=1}^d (x_i-a_i) A_{i2} + (x_1-a_1) A_{21} + (x_2-a_2) A_{22} + \dots + (x_d-a_d) A_{2d} \\
 \vdots \\ 
-(x_1 A_{d1}) + (x_2 A_{d2}) + \dots + (x_d A_{dd} + \sum_{i=1}^d x_i A_{id})
-\end{bmatrix}
-= \\
-$
-
-$
-= \begin{bmatrix}
-\sum_{i=1}^d x_i A_{i1} + x_1 A_{11} + x_2 A_{12} + \dots + x_d A_{1d} \\ 
-\sum_{i=1}^d x_i A_{i2} + x_1 A_{21} + x_2 A_{22} + \dots + x_d A_{2d} \\
-\vdots \\ 
-\sum_{i=1}^d x_i A_{id} + x_1 A_{d1} + x_2 A_{d2} + \dots + x_d A_{dd}
+\sum_{i=1}^d (x_i-a_i) A_{id} + (x_1-a_1) A_{d1} + (x_2-a_2) A_{d2} + \dots + (x_d-a_d) A_{dd}
 \end{bmatrix}
 = \begin{bmatrix}
-\sum_{i=1}^d x_i A_{i1} + \sum_{i=1}^d x_i A_{1i} \\ 
-\sum_{i=1}^d x_i A_{i2} + \sum_{i=1}^d x_i A_{2i} \\
+\sum_{i=1}^d (x_i-a_i) A_{i1} + \sum_{i=1}^d (x_i-a_i) A_{1i} \\ 
+\sum_{i=1}^d (x_i-a_i) A_{i2} + \sum_{i=1}^d (x_i-a_i) A_{2i} \\
 \vdots \\ 
-\sum_{i=1}^d x_i A_{id} + \sum_{i=1}^d x_i A_{di}
+\sum_{i=1}^d (x_i-a_i) A_{id} + \sum_{i=1}^d (x_i-a_i) A_{di}
 \end{bmatrix}
 = \begin{bmatrix}
-\sum_{i=1}^d x_i A_{i1} + \sum_{i=1}^d x_i A_{1i} \\ 
-\sum_{i=1}^d x_i A_{i2} + \sum_{i=1}^d x_i A_{2i} \\
+\sum_{i=1}^d (x_i-a_i) A_{i1} \\ 
+\sum_{i=1}^d (x_i-a_i) A_{i2} \\
 \vdots \\ 
-\sum_{i=1}^d x_i A_{id} + \sum_{i=1}^d x_i A_{di}
-\end{bmatrix}
-= \begin{bmatrix}
-\sum_{i=1}^d x_i A_{i1} \\ 
-\sum_{i=1}^d x_i A_{i2} \\
-\vdots \\ 
-\sum_{i=1}^d x_i A_{id}
+\sum_{i=1}^d (x_i-a_i) A_{id}
 \end{bmatrix}
 +
 \begin{bmatrix}
-\sum_{i=1}^d x_i A_{1i} \\ 
-\sum_{i=1}^d x_i A_{2i} \\
+\sum_{i=1}^d (x_i-a_i) A_{1i} \\ 
+\sum_{i=1}^d (x_i-a_i) A_{2i} \\
 \vdots \\ 
-\sum_{i=1}^d x_i A_{di}
+\sum_{i=1}^d (x_i-a_i) A_{di}
 \end{bmatrix}
 = \\
 $
 
-$ = (x^TA)^T + Ax = A^Tx + Ax =  Ax + Ax = 2Ax$, άφου ο πίνακας A είναι συμμετρικός.</p>
+$ = ((x-a)^TA)^T + A(x-a) = A^T(x-a) + A(x-a) = A(x-a) + A(x-a) = 2A(x-a)$, άφου ο πίνακας A είναι συμμετρικός.</p>
+<p>
+Ή πιο απλά, χρησιμοποιώντας την ιδιότητα 78 (όπου B=D=I, C=A και b=d=-a) του matrixcookbook.pdf έχουμε ότι:</p>
+<p>$\frac{\partial f(\mathbf{x})}{\partial x} = \frac{\partial (a-x)^TA(a-x)}{\partial x} = A(x-a) + A^T(x-a) = A(x-a) + A(x-a) = 2A(x-a)$</p>
 </div>
 </div>
 </div>
@@ -7666,7 +7659,7 @@ M = || A - XB||_F^2 = \sqrt{\mathrm{Tr}\big((A - XB)^T(A - XB)\big)}^2 = \mathrm
 \mathrm{Tr}\big((A^T - B^TX^T)(A - XB)\big) = \mathrm{Tr}(A^TA - A^TXB - B^TX^TA + B^TX^TXB) = \\
 \mathrm{Tr}(A^TA ) - \mathrm{Tr}(A^TXB) - \mathrm{Tr}(B^TX^TA) + \mathrm{Tr}(B^TX^TXB)
 $</p>
-<p>Από τις ιδιότητες των Traces Derivatives (101), (102) και (116) του matrix cookbook έχουμε ότι:
+<p>Από τις ιδιότητες των Traces Derivatives (101), (102) και (116) του matrixcookbook.pdf έχουμε ότι:
 
 $$
 \begin{align*}
