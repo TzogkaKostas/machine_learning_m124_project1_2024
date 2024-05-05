@@ -7644,6 +7644,62 @@ $ = (x^TA)^T + Ax = A^Tx + Ax =  Ax + Ax = 2Ax$, άφου ο πίνακας A ε
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%CE%95%CF%81%CF%8E%CF%84%CE%B7%CE%BC%CE%B1-1.2">Ερώτημα 1.2<a class="anchor-link" href="#%CE%95%CF%81%CF%8E%CF%84%CE%B7%CE%BC%CE%B1-1.2">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Έστω
+$
+M = || A - XB||_F^2
+$
+Τότε έχουμε ότι:
+
+$
+M = || A - XB||_F^2 = \sqrt{\mathrm{Tr}\big((A - XB)^T(A - XB)\big)}^2 = \mathrm{Tr}\big((A - XB)^T(A - XB)\big) = 
+\mathrm{Tr}\big((A^T - B^TX^T)(A - XB)\big) = \mathrm{Tr}(A^TA - A^TXB - B^TX^TA + B^TX^TXB) = \\
+\mathrm{Tr}(A^TA ) - \mathrm{Tr}(A^TXB) - \mathrm{Tr}(B^TX^TA) + \mathrm{Tr}(B^TX^TXB)
+$</p>
+<p>Από τις ιδιότητες των Traces Derivatives (101), (102) και (116) του matrix cookbook έχουμε ότι:
+
+$$
+\begin{align*}
+	\frac{\partial \mathrm{Tr}(A^TXB)}{\partial Χ} &amp;= ΑΒ^Τ \\
+	\frac{\partial \mathrm{Tr}(Β^ΤΧ^ΤΑ)}{\partial Χ} &amp;= ΑΒ^Τ \\
+	\frac{\partial \mathrm{Tr}(B^TX^TXB)}{\partial Χ} &amp;= XBB^T + XBB^T = 2XBB^T 
+\end{align*}
+$$</p>
+<p>
+Άρα
+</p>
+<p>$
+\frac{\partial \mathrm{M}}{\partial Χ} = \frac{\partial \mathrm{Tr}(A^TA)}{\partial Χ} - \frac{\partial \mathrm{Tr}(A^TXB)}{\partial Χ} -
+		\frac{\partial \mathrm{Tr}(B^TX^TA)}{\partial Χ} + \frac{\partial \mathrm{Tr}(B^TX^TXB)}{\partial Χ} = 
+		0 - ΑΒ^Τ - ΑΒ^Τ + 2XBB^T = -2AB^T + 2XBB^T \\
+		= -2(A - XB)B^T
+$</p>
+<p>
+Το ολικό ελάχιστο θα βρίσκεται στο σημείο που μηδενίζεται η παράγωγος. Οπότε:
+</p>
+<p>$
+M = 0 \implies -2(A - XB)B^T = 0 \implies A-XB = 0 \implies XB = A \overset{\text{υπάρχει αντίστροφος αφού rankB=d}}{\implies} X = AB^{-1}
+$</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
 <hr/>
 </div>
